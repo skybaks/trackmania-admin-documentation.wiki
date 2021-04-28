@@ -1,0 +1,2 @@
+The potluck is a community map sharing event held weekly and hosted by the North America Trackmania Discord.
+The basic idea is that any discord member can post the link to a TMX trackpage in the `#weekly-track-potluck` discord channel during the week, and it will be added to be played at the next potluck.
