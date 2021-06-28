@@ -18,13 +18,13 @@ The first step is to take the tracks submitted on the `#weekly-track-potluck` di
 
 The entire purpose of the spreadsheet is to create both the maplist announcement as well as the single entry Pyplanet command to add and juke all maps from TMX.
 
-The legend on the spreadsheet shows that the **Magneta** colored cells are for data entry while the **Blue** colored cells are formulas and should not be modified.
+The **Green** colored cells are for data entry while the **Purple** colored cells are formulas and should not be modified.
 
-Start by updating the **Event Date** in cell `C3` to the date of the event. (Most likely today's date). Then scroll down in the table and begin entering maps from discord by filling in the **Event Date** field in Column `E` and **TMX ID** in Column `F`.
+Start by updating the **Event Date** in cell `B7` to the date of the event on the "Dashboard" sheet. (Most likely today's date). Then swap to "MapsEntry" sheet and begin entering maps from discord by filling in the **Event Date** field in Column `B` and **ID** in Column `D`.
 
 > It is recommended to leave **Map Order** empty for your maps until they have all been entered.
 
-As you enter TMX IDs in column `F` columns `H` and `I` will look up the map information using TMX API. As a courtesy to TMX please copy and 'paste as values' over those fields to replace the API request formula with the data after it finishes looking up the information. Otherwise that particular formula will continue to ping the TMX API every hour.
+As you enter TMX IDs in column `D` columns `E-G` will look up the map information using TMX API. As a courtesy to TMX please copy and 'paste as values' (Ctrl+Shift+V) over those fields to replace the API request formula with the data after it finishes looking up the information. Otherwise that particular formula will continue to ping the TMX API every hour.
 
 Once all the track IDs are entered, enter a map order for each map starting at 1 and counting up. 1 is the track which will be played first. Do not use the same order number for any two tracks, and try to space out tracks from the same author. Ordering is really up to you!
 
@@ -40,11 +40,11 @@ Delete the ping message from the previous week.
 
 Delete the maplist message from previous week.
 
-From the spreadsheet, copy the contents of Cell `C12` (where it says "Copy for Evening Announcement), and post it in the `#weekly-track-potluck` channel below the header post.
+From the  "Dashboard" sheet, copy the contents of Cell `D7`, and post it in the `#weekly-track-potluck` channel below the header post.
 
 Then below that post a ping message letting everyone know that the event will be starting soon. You can use the below as a template of the ping message:
 ```
-@here The maplist for this evening's potluck is posted above! See you on the server in <time-until-start> minutes :sunglasses:
+@here The maplist for this evening's potluck is posted above! See you on the "Potluck" server in the North America Club in <time-until-start> minutes :sunglasses:
 ```
 
 ## 3. Checking the Server Settings
@@ -73,25 +73,37 @@ For this event we want the time limit to be 360 seconds (= 6 minutes) so the set
 
 ## 4. Running the Event
 
-With the server all configured all that remains is to run the event. Watch the clock and once you get to the map before the event start go to the maplist announcement you posted in discord `#weekly-track-potluck` earlier.
-The end of the post contains a `//tmx add ...` command with all the TMX map IDs correctly ordered.
+### Confirm the Race Matchsettings
 
-Carefully copy that entire command and paste it in the game chat on the server. Don't panic right away, it usually takes ~15 seconds for the server to lookup all the maps on TMX.
-
-After that all the maps are queued in the correct order. All you need to do is play it out!
-
-Check the remaining maps at any time using the command `/jukebox list`.
-
-### Server Chat Message Templates
-
-At the start of each map. `X` is current map number, `Y` is total map count.
+Confirm that the previous potluck swapped back to the normal TA match settings with the following command:
 ```
-$f0fMap X of Y
+//rml lobby.txt
 ```
 
-At the end of the event. Can post it during or towards the end of the last map.
+Then watch the clock and on the map before the start of the event, go to the "Dashboard" sheet in the google sheet document and copy the map add command from **Race Cmd** (Cell `F7`). Paste it into game chat and press enter. After a few seconds all the race maps will be downloaded and juked in correct order from TMX!
+
+### Follow along using the Dashboard
+
+As the event continues, you can follow along with the maps that have been played using the checkboxes on the "Dashboard" and copy-paste the "Ingame Post" at the start of each map.
+
+Keep an eye out for the last race map because when that comes up you will need to run some commands to swap into Royal mode! See those details in the next section.
+
+### Swapping into Royal mode
+
+When the last race map is being played use the following command to switch the next match settings into Royal TA:
 ```
-$f0fThats all the maps for tonight, thanks for playing! Don't forget to post more maps for next week! :)
+//rml royal.txt
+```
+
+> It's recommended that you open the Pyplanet matchsettings menu after switching to Royal TA to check that the match length is still six minutes (360 seconds).
+
+Then immediately go to the "Dashboard" and copy the **Royal Cmd** in Cell `H7` to add all the royal maps to be played next.
+
+### Finishing up
+
+On the final Royal map, enter the following command to switch the match settings back to normal TA:
+```
+//rml lobby.txt
 ```
 
 # Miscellaneous Information
